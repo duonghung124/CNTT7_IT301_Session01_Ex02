@@ -5,11 +5,12 @@
 
 def total_revenue(orders):
     # Tổng tiền các đơn; trả về (tổng tiền, số bước)
-    steps = 0
+    steps = 1            # total = 0
     total = 0
     for order in orders:
         total += order["amount"]
-    steps += 1
+        steps += 1
+    steps += 1           # return
     return total, steps
 
 
@@ -18,7 +19,8 @@ def count_big_orders(orders, threshold):
     steps = 1            # count = 0
     count = 0
     for order in orders:
-        if order["amount"] > threshold:
+        steps += 1       # if
+        if order["amount"] >= threshold:
             count += 1
             steps += 1
     steps += 1           # return
@@ -27,8 +29,8 @@ def count_big_orders(orders, threshold):
 
 # Big-O thời gian của hai hàm, ghi trong tài liệu kỹ thuật của nhóm
 COMPLEXITY = {
-    "total_revenue": "O(n + 2)",
-    "count_big_orders": "O(2n + 2)",
+    "total_revenue": "O(n)",
+    "count_big_orders": "O(n)",
 }
 
 
